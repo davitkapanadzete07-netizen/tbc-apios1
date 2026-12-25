@@ -428,10 +428,10 @@
 
       <ul class="nav-links">
         <li><a href="index.html">მთავარი</a></li>
-        <li><a href="Shop.html" class="active">მაღაზია</a></li>
+        <li><a href="shop.html" class="active">მაღაზია</a></li>
         <li><a href="auth.html" id="auth-link">ავტორიზაცია</a></li>
         <li><a href="cart.html">კალათა (<span id="cart-count">0</span>)</a></li>
-        <li><a href="profaile.html">პროფილი</a></li>
+        <li><a href="profile.html">პროფილი</a></li>
       </ul>
     </div>
   </nav>
@@ -901,13 +901,20 @@
             <p class="desc">${p.desc}</p>
             <div class="card-bottom">
               <div class="price">$${p.price.toFixed(2)}</div>
-              <button class="buy-btn" onclick="addToCart(${p.id})">ყიდვა</button>
+              <button type="button" class="buy-btn" data-product-id="${p.id}">ყიდვა</button>
             </div>
           </div>
         `
         )
         .join("");
     }
+
+    grid.addEventListener("click", (event) => {
+      const btn = event.target.closest(".buy-btn");
+      if (!btn) return;
+      const productId = Number(btn.dataset.productId);
+      if (!Number.isNaN(productId)) addToCart(productId);
+    });
 
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {

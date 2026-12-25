@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APIOS — პრემიუმ პარფიუმერია</title>
+  <style>
+    :root {
+      --bg-main: #0a0a0f;
+      --bg-radial: radial-gradient(circle at 80% 10%, #241d31 0%, #0a0a0f 55%);
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(226, 194, 144, 0.16);
+      --card-border-hover: rgba(226, 194, 144, 0.55);
+      --accent-light: #e8cfa4;
+      --accent: #c9a063;
+      --text-main: #f4efe6;
+      --text-muted: #9c9aa6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-main);
+      background-image: var(--bg-radial);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    /* Sticky Top Navbar */
+    .navbar {
+      background: rgba(12, 11, 18, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 194, 144, 0.16);
+      padding: 16px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-text {
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      background: linear-gradient(135deg, #f3e2c4 0%, #c9a063 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tbc-logo-box {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .tbc-logo-box img {
+      height: 18px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-light);
+    }
+
+    /* Split Hero Section */
+    .hero-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 70px 40px 60px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      color: var(--accent-light);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1px solid var(--card-border);
+      background: rgba(201, 160, 99, 0.08);
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin-bottom: 22px;
+    }
+
+    .hero-content h1 {
+      font-size: 52px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+
+    .hero-content h1 span {
+      background: linear-gradient(135deg, #f3e2c4 0%, #c9a063 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e8cfa4 0%, #c9a063 100%);
+      color: #141219;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(201, 160, 99, 0.28);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--card-border-hover);
+      color: var(--accent-light);
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(201, 160, 99, 0.1);
+    }
+
+    /* Hero Spotlight Card */
+    .hero-spotlight {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 36px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-spotlight .spotlight-label {
+      color: var(--accent-light);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .hero-spotlight img {
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.65));
+      margin-bottom: 18px;
+    }
+
+    .hero-spotlight h3 {
+      color: var(--text-main);
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .hero-spotlight p {
+      color: var(--accent-light);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* Features Strip */
+    .features-strip {
+      max-width: 1280px;
+      margin: 10px auto 50px;
+      padding: 0 40px;
+    }
+
+    .features-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px 30px;
+      text-align: center;
+    }
+
+    .feature-item h4 {
+      color: var(--accent-light);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .feature-item p {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Horizontal 2x2 Product Grid */
+    .featured-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 40px 80px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 28px;
+      color: var(--text-main);
+    }
+
+    .section-header a {
+      color: var(--accent-light);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+      align-items: center;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-border-hover);
+      box-shadow: 0 18px 36px rgba(201, 160, 99, 0.12);
+    }
+
+    .img-wrapper {
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .img-wrapper img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55));
+    }
+
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .gender-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(226, 194, 144, 0.3);
+      color: var(--accent-light);
+      background: rgba(201, 160, 99, 0.12);
+    }
+
+    .gender-badge.women {
+      border-color: rgba(235, 168, 190, 0.4);
+      color: #f4c2d1;
+      background: rgba(235, 168, 190, 0.12);
+    }
+
+    .card-info h3 {
+      color: var(--accent-light);
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    .desc {
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .price {
+      color: var(--text-main);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .buy-btn {
+      background: linear-gradient(135deg, #e8cfa4 0%, #c9a063 100%);
+      color: #141219;
+      border: none;
+      padding: 10px 24px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .buy-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(24, 22, 34, 0.96);
+      color: var(--accent-light);
+      border: 1px solid var(--card-border-hover);
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 1000;
+    }
+
+    .toast.warning {
+      border-color: #f4a261;
+      color: #f4c095;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1280px;
+      margin: 20px auto 40px;
+      padding: 0 40px;
+    }
+
+    .footer-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(226, 194, 144, 0.28), transparent);
+      margin-bottom: 32px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      color: var(--accent-light);
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .footer-col p {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-content p {
+        margin: 0 auto 30px;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar, .hero-section, .featured-section, .features-strip, .site-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .nav-container {
+        flex-direction: column;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+      }
+      .product-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .card-top, .card-bottom {
+        justify-content: center;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ზედა მცურავი ნავიგაცია -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="brand-group">
+        <a href="index.html" class="logo-text">APIOS</a>
+        <a
+          href="https://www.tbceducation.ge/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tbc-logo-box"
+        >
+          <img src="data:image/png;base64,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" alt="TBC Logo" />
+        </a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">მთავარი</a></li>
+        <li><a href="Shop.html">მაღაზია</a></li>
+        <li><a href="auth.html">ავტორიზაცია</a></li>
+        <li><a href="cart.html">კალათა (<span id="cart-count">0</span>)</a></li>
+        <li><a href="profail.html">პროფილი</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Split Hero ბლოკი -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <span class="hero-tag">Luxury Fragrance Boutique</span>
+      <h1>აღმოაჩინე შენი <span>უნიკალური</span> სურნელი</h1>
+      <p>
+        APIOS — პარფიუმერიის პრემიუმ სივრცე, სადაც მსოფლიოს წამყვანი ბრენდების
+        ორიგინალი სუნამოები ერთ სივრცეშია თავმოყრილი.
+      </p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn-primary">კოლექციის ნახვა</a>
+        <a href="Shop.html" class="btn-outline">ყველა სუნამო</a>
+      </div>
+    </div>
+
+    <div class="hero-spotlight">
+      <span class="spotlight-label">კვირის რჩეული</span>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlsAfNDyAjEcU6ZGfvHA5ydNtVd7JUBdI_lNytceOPtw&s=10" alt="Le Male Elixir" />
+      <h3>LE MALE ELIXIR</h3>
+      <p>$145.00</p>
+    </div>
+  </section>
+
+  <!-- უპირატესობების ზოლი -->
+  <section class="features-strip">
+    <div class="features-box">
+      <div class="feature-item">
+        <h4>100% ორიგინალი</h4>
+        <p>სერტიფიცირებული ბრენდული პარფიუმერია</p>
+      </div>
+      <div class="feature-item">
+        <h4>სწრაფი მიწოდება</h4>
+        <p>მთელი საქართველოს მასშტაბით</p>
+      </div>
+      <div class="feature-item">
+        <h4>AI კონსულტანტი</h4>
+        <p>პერსონალური სუნამოს შერჩევა</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2x2 ჰორიზონტალური პროდუქტები -->
+  <main class="featured-section" id="collection">
+    <div class="section-header">
+      <h2>ჩვენი რჩეულები</h2>
+      <a href="Shop.html">სრული მაღაზია →</a>
+    </div>
+
+    <div class="products-grid" id="products-grid"></div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="site-footer">
+    <div class="footer-line"></div>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>ჩვენი სამუშაო ადგილი</h4>
+        <p>თბილისი, ტექნოპარკის ინოვაციების ცენტრი.</p>
+      </div>
+      <div class="footer-col">
+        <h4>პროექტზე მუშაობდნენ</h4>
+        <p>დავით კაპანაძე და TBC ტექ სკოლა</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        brand: "Jean Paul Gaultier",
+        name: "LE MALE ELIXIR",
+        gender: "men",
+        genderLabel: "კაცი",
+        desc: "თაფლის, თამბაქოსა და ვანილის მდიდრული კომპოზიცია.",
+        price: 145.00,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlsAfNDyAjEcU6ZGfvHA5ydNtVd7JUBdI_lNytceOPtw&s=10"
+      },
+      {
+        id: 2,
+        brand: "Emporio Armani",
+        name: "STRONGER WITH YOU INTENSELY",
+        gender: "men",
+        genderLabel: "კაცი",
+        desc: "ვარდისფერი წიწაკის, ტოფისა და ვანილის თბილი, ინტენსიური სურნელი.",
+        price: 135.00,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGGmSslsLVyRXhH8F7yc5Q3drjLVA_3oz0XrcEteaxHA&s=10"
+      },
+      {
+        id: 3,
+        brand: "Yves Saint Laurent",
+        name: "LIBRE EDP",
+        gender: "women",
+        genderLabel: "ქალი",
+        desc: "ფრანგული ლავანდის, ფორთოხლის ყვავილისა და ვანილის ჰარმონია.",
+        price: 140.00,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRistEsmaqTJRjB4j0catFhvD9yt4KmtR_k-pKQ35E6-A&s=10"
+      },
+      {
+        id: 4,
+        brand: "Lancôme",
+        name: "LA VIE EST BELLE",
+        gender: "women",
+        genderLabel: "ქალი",
+        desc: "ირისის, ჟასმინისა და ტკბილი პრალინეს დახვეწილი, ქალური შლეიფი.",
+        price: 135.00,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQE0f7MYwqBpevBJE-PqCF4QAns8uuQH5qsnBFbIyeepQ&s=10"
+      }
+    ];
+
+    const grid = document.getElementById("products-grid");
+    const cartCountEl = document.getElementById("cart-count");
+    const toast = document.getElementById("toast");
+
+    let cart = JSON.parse(localStorage.getItem("apios_cart")) || [];
+    cartCountEl.textContent = cart.length;
+
+    function showToast(message, isWarning = false) {
+      toast.textContent = message;
+      toast.className = isWarning ? "toast warning" : "toast";
+      toast.style.display = "block";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 2400);
+    }
+
+    function addToCart(productId) {
+      const user = JSON.parse(localStorage.getItem("apios_user"));
+      if (!user) {
+        showToast("ყიდვისთვის ჯერ გაიარეთ ავტორიზაცია!", true);
+        setTimeout(() => {
+          window.location.href = "auth.html";
+        }, 1500);
+        return;
+      }
+
+      const item = products.find((p) => p.id === productId);
+      if (!item) return;
+
+      cart.push(item);
+      localStorage.setItem("apios_cart", JSON.stringify(cart));
+      cartCountEl.textContent = cart.length;
+      showToast(`${item.name} დაემატა კალათაში`);
+    }
+
+    grid.innerHTML = products
+      .map(
+        (p) => `
+        <div class="product-card">
+          <div class="img-wrapper">
+            <img src="${p.image}" alt="${p.brand} ${p.name}" />
+          </div>
+          <div class="card-info">
+            <div class="card-top">
+              <span class="brand">${p.brand}</span>
+              <span class="gender-badge ${p.gender === 'women' ? 'women' : ''}">${p.genderLabel}</span>
+            </div>
+            <h3>${p.name}</h3>
+            <p class="desc">${p.desc}</p>
+            <div class="card-bottom">
+              <div class="price">$${p.price.toFixed(2)}</div>
+              <button class="buy-btn" onclick="addToCart(${p.id})">ყიდვა</button>
+            </div>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+  </script>
+
+</body>
+</html>

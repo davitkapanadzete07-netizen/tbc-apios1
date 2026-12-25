@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APIOS — ჩემი პროფილი</title>
+  <style>
+    :root {
+      --bg-main: #0a0a0f;
+      --bg-radial: radial-gradient(circle at 80% 10%, #241d31 0%, #0a0a0f 55%);
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(226, 194, 144, 0.16);
+      --card-border-hover: rgba(226, 194, 144, 0.55);
+      --accent-light: #e8cfa4;
+      --accent: #c9a063;
+      --text-main: #f4efe6;
+      --text-muted: #9c9aa6;
+      --danger: #e07a7a;
+      --success: #95d5b2;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg-main);
+      background-image: var(--bg-radial);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Top Navbar */
+    .navbar {
+      background: rgba(12, 11, 18, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 194, 144, 0.16);
+      padding: 16px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-text {
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      background: linear-gradient(135deg, #f3e2c4 0%, #c9a063 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tbc-logo-box {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .tbc-logo-box img {
+      height: 18px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-light);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 46px 40px 80px;
+      flex: 1;
+    }
+
+    .page-header {
+      margin-bottom: 34px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .page-header h1 {
+      font-size: 34px;
+      background: linear-gradient(135deg, #f3e2c4 0%, #c9a063 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 26px;
+    }
+
+    /* Left Profile Card */
+    .profile-sidebar {
+      text-align: center;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 18px;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: rgba(201, 160, 99, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--accent-light);
+      overflow: hidden;
+    }
+
+    .avatar-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .upload-label {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-light);
+      border: 1px solid var(--card-border-hover);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .upload-label:hover {
+      background: rgba(201, 160, 99, 0.12);
+    }
+
+    #avatar-input {
+      display: none;
+    }
+
+    .user-name {
+      font-size: 22px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .user-email {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .logout-btn {
+      width: 100%;
+      background: rgba(224, 122, 122, 0.1);
+      border: 1px solid rgba(224, 122, 122, 0.35);
+      color: var(--danger);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .logout-btn:hover {
+      background: rgba(224, 122, 122, 0.2);
+    }
+
+    /* Right Side Content */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-card .stat-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent-light);
+      margin-bottom: 4px;
+    }
+
+    .stat-card .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .panel h2 {
+      font-size: 19px;
+      color: var(--accent-light);
+      margin-bottom: 18px;
+    }
+
+    /* Profile Edit Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: rgba(12, 11, 18, 0.78);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--card-border-hover);
+    }
+
+    .save-btn {
+      background: linear-gradient(135deg, #e8cfa4 0%, #c9a063 100%);
+      color: #141219;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .save-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    /* Orders History */
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .order-card {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .order-info h4 {
+      color: var(--text-main);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .order-info p {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .order-meta {
+      text-align: right;
+    }
+
+    .order-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-light);
+      margin-bottom: 4px;
+    }
+
+    .order-status {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--success);
+      background: rgba(149, 213, 178, 0.12);
+      border: 1px solid rgba(149, 213, 178, 0.35);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .empty-orders {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 24px 10px;
+      font-size: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(24, 22, 34, 0.96);
+      color: var(--accent-light);
+      border: 1px solid var(--card-border-hover);
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 1000;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1280px;
+      width: 100%;
+      margin: 20px auto 40px;
+      padding: 0 40px;
+    }
+
+    .footer-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(226, 194, 144, 0.28), transparent);
+      margin-bottom: 32px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      color: var(--accent-light);
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .footer-col p {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar, .container, .site-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .nav-container {
+        flex-direction: column;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .order-meta {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ნავიგაცია -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="brand-group">
+        <a href="index.html" class="logo-text">APIOS</a>
+        <a
+          href="https://www.tbceducation.ge/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tbc-logo-box"
+        >
+          <img src="data:image/png;base64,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" alt="TBC Logo" />
+        </a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">მთავარი</a></li>
+        <li><a href="Shop.html">მაღაზია</a></li>
+        <li><a href="auth.html">ავტორიზაცია</a></li>
+        <li><a href="cart.html">კალათა </a></li>
+        <li><a href="profail.html">პროფილი</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>ჩემი პროფილი</h1>
+      <p>მართე შენი პირადი მონაცემები, ფოტო და შეკვეთების ისტორია</p>
+    </div>
+
+    <div class="profile-grid">
+      <!-- მარცხენა ბარათი: ფოტო და გამოსვლა -->
+      <aside class="panel profile-sidebar">
+        <div class="avatar-wrapper">
+          <div class="avatar-img" id="avatar-display">A</div>
+        </div>
+
+        <label for="avatar-input" class="upload-label">ფოტოს დამატება / შეცვლა</label>
+        <input type="file" id="avatar-input" accept="image/*" />
+
+        <h3 class="user-name" id="display-name">მომხმარებელი</h3>
+        <p class="user-email" id="display-email">email@example.com</p>
+
+        <button class="logout-btn" id="logout-btn">ანგარიშიდან გამოსვლა</button>
+      </aside>
+
+      <!-- მარჯვენა ნაწილი -->
+      <div class="right-column">
+        <!-- სტატისტიკა -->
+        <section class="stats-row">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-orders">0</div>
+            <div class="stat-label">შეკვეთა</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-spent">$0.00</div>
+            <div class="stat-label">სულ დახარჯული</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-cart">0</div>
+            <div class="stat-label">კალათაში</div>
+          </div>
+        </section>
+
+        <!-- პირადი მონაცემების რედაქტირება -->
+        <section class="panel">
+          <h2>პირადი მონაცემები</h2>
+          <form id="profile-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="profile-name">სახელი და გვარი</label>
+                <input type="text" id="profile-name" placeholder="მაგ: დავით კაპანაძე" required />
+              </div>
+
+              <div class="form-group">
+                <label for="profile-phone">ტელეფონის ნომერი</label>
+                <input type="tel" id="profile-phone" placeholder="599 12 34 56" />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="profile-address">მიწოდების მისამართი</label>
+                <input type="text" id="profile-address" placeholder="ქალაქი, ქუჩა, ბინა" />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="scent-pref">საყვარელი არომატის ტიპი</label>
+                <select id="scent-pref">
+                  <option value="">აირჩიე...</option>
+                  <option value="ტკბილი / ვანილი">ტკბილი / ვანილი</option>
+                  <option value="ხის / თამბაქო">ხის / თამბაქო</option>
+                  <option value="ციტრუსის / სუფთა">ციტრუსის / სუფთა</option>
+                  <option value="ყვავილოვანი / ნაზი">ყვავილოვანი / ნაზი</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="save-btn">ცვლილებების შენახვა</button>
+          </form>
+        </section>
+
+        <!-- შეკვეთების ისტორია -->
+        <section class="panel">
+          <h2>შეკვეთების ისტორია</h2>
+          <div class="orders-list" id="orders-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="site-footer">
+    <div class="footer-line"></div>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>ჩვენი სამუშაო ადგილი</h4>
+        <p>თბილისი, ტექნოპარკის ინოვაციების ცენტრი.</p>
+      </div>
+      <div class="footer-col">
+        <h4>პროექტზე მუშაობდნენ</h4>
+        <p>დავით კაპანაძე და TBC ტექ სკოლა</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem("apios_user"));
+    if (!currentUser) {
+      window.location.href = "auth.html";
+    }
+
+    const cartCountEl = document.getElementById("cart-count");
+    const avatarDisplay = document.getElementById("avatar-display");
+    const avatarInput = document.getElementById("avatar-input");
+    const displayName = document.getElementById("display-name");
+    const displayEmail = document.getElementById("display-email");
+    const logoutBtn = document.getElementById("logout-btn");
+    const profileForm = document.getElementById("profile-form");
+    const nameInput = document.getElementById("profile-name");
+    const phoneInput = document.getElementById("profile-phone");
+    const addressInput = document.getElementById("profile-address");
+    const scentPrefSelect = document.getElementById("scent-pref");
+    const statOrders = document.getElementById("stat-orders");
+    const statSpent = document.getElementById("stat-spent");
+    const statCart = document.getElementById("stat-cart");
+    const ordersList = document.getElementById("orders-list");
+    const toast = document.getElementById("toast");
+
+    const cart = JSON.parse(localStorage.getItem("apios_cart")) || [];
+    const allOrders = JSON.parse(localStorage.getItem("apios_orders")) || [];
+    const orders = allOrders.filter((o) => o.email === currentUser.email);
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 2400);
+    }
+
+    function renderProfile() {
+      const user = JSON.parse(localStorage.getItem("apios_user")) || {};
+      displayName.textContent = user.name || "მომხმარებელი";
+      displayEmail.textContent = user.email || "";
+
+      nameInput.value = user.name || "";
+      phoneInput.value = user.phone || "";
+      addressInput.value = user.address || "";
+      scentPrefSelect.value = user.scentPref || "";
+
+      if (user.avatar) {
+        avatarDisplay.innerHTML = `<img src="${user.avatar}" alt="Profile Photo" />`;
+      } else {
+        avatarDisplay.textContent = (user.name || "A").charAt(0).toUpperCase();
+      }
+
+      cartCountEl.textContent = cart.length;
+      statCart.textContent = cart.length;
+      statOrders.textContent = orders.length;
+
+      const totalSpent = orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+      statSpent.textContent = `$${totalSpent.toFixed(2)}`;
+    }
+
+    function renderOrders() {
+      if (orders.length === 0) {
+        ordersList.innerHTML = `<div class="empty-orders">ჯერ არ გაქვს გაფორმებული შეკვეთა.</div>`;
+        return;
+      }
+
+      ordersList.innerHTML = [...orders]
+        .reverse()
+        .map(
+          (order) => `
+          <div class="order-card">
+            <div class="order-info">
+              <h4>შეკვეთა #${order.id}</h4>
+              <p>${order.date} · ${order.payment} · ${order.items ? order.items.length : 0} სუნამო</p>
+            </div>
+            <div class="order-meta">
+              <div class="order-price">$${Number(order.total).toFixed(2)}</div>
+              <span class="order-status">${order.status || "გაფორმებულია"}</span>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // ფოტოს ატვირთვა და შენახვა
+    avatarInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const user = JSON.parse(localStorage.getItem("apios_user")) || {};
+        user.avatar = reader.result;
+        localStorage.setItem("apios_user", JSON.stringify(user));
+        renderProfile();
+        showToast("პროფილის ფოტო განახლდა!");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // პირადი მონაცემების შენახვა
+    profileForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = JSON.parse(localStorage.getItem("apios_user")) || {};
+      user.name = nameInput.value.trim();
+      user.phone = phoneInput.value.trim();
+      user.address = addressInput.value.trim();
+      user.scentPref = scentPrefSelect.value;
+
+      localStorage.setItem("apios_user", JSON.stringify(user));
+      renderProfile();
+      showToast("მონაცემები წარმატებით შეინახა!");
+    });
+
+    // ანგარიშიდან გამოსვლა
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("apios_user");
+      window.location.href = "auth.html";
+    });
+
+    renderProfile();
+    renderOrders();
+  </script>
+
+</body>
+</html>

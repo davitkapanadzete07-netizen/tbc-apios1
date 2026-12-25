@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APIOS — კალათა და ყიდვა</title>
+  <style>
+    :root {
+      --bg-main: #0a0a0f;
+      --bg-radial: radial-gradient(circle at 80% 10%, #241d31 0%, #0a0a0f 55%);
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(226, 194, 144, 0.16);
+      --card-border-hover: rgba(226, 194, 144, 0.55);
+      --accent-light: #e8cfa4;
+      --accent: #c9a063;
+      --text-main: #f4efe6;
+      --text-muted: #9c9aa6;
+      --danger: #e07a7a;
+      --success: #95d5b2;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg-main);
+      background-image: var(--bg-radial);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Top Navbar */
+    .navbar {
+      background: rgba(12, 11, 18, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 194, 144, 0.16);
+      padding: 16px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-text {
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      background: linear-gradient(135deg, #f3e2c4 0%, #c9a063 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tbc-logo-box {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .tbc-logo-box img {
+      height: 18px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-light);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 46px 40px 80px;
+      flex: 1;
+    }
+
+    .page-header {
+      margin-bottom: 34px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .page-header h1 {
+      font-size: 34px;
+      background: linear-gradient(135deg, #f3e2c4 0%, #c9a063 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    /* Layout Grid */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 26px;
+    }
+
+    .panel h2 {
+      font-size: 20px;
+      color: var(--accent-light);
+      margin-bottom: 20px;
+    }
+
+    /* Cart Items */
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 18px;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .cart-item-img {
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .cart-item-img img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .cart-item-info .brand {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cart-item-info h3 {
+      font-size: 16px;
+      color: var(--text-main);
+      margin: 4px 0;
+    }
+
+    .cart-item-info .item-price {
+      font-size: 15px;
+      color: var(--accent-light);
+      font-weight: 600;
+    }
+
+    .remove-btn {
+      background: rgba(224, 122, 122, 0.1);
+      border: 1px solid rgba(224, 122, 122, 0.3);
+      color: var(--danger);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .remove-btn:hover {
+      background: rgba(224, 122, 122, 0.2);
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-cart a {
+      display: inline-block;
+      margin-top: 16px;
+      background: linear-gradient(135deg, #e8cfa4 0%, #c9a063 100%);
+      color: #141219;
+      text-decoration: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Checkout Form */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: rgba(12, 11, 18, 0.78);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input::placeholder {
+      color: #63626e;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--card-border-hover);
+    }
+
+    /* Card Details Section */
+    .card-details {
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(226, 194, 144, 0.14);
+    }
+
+    .card-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      padding-top: 14px;
+      margin: 14px 0 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .summary-total span:last-child {
+      color: var(--accent-light);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #e8cfa4 0%, #c9a063 100%);
+      color: #141219;
+      border: none;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .checkout-btn:hover:not(:disabled) {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .checkout-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Success Confirmation Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 10, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(20, 18, 28, 0.96);
+      border: 1px solid var(--card-border-hover);
+      border-radius: 22px;
+      padding: 36px 30px;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: rgba(149, 213, 178, 0.14);
+      border: 1px solid rgba(149, 213, 178, 0.45);
+      color: var(--success);
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-card h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #f3e2c4 0%, #c9a063 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .modal-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .order-badge {
+      display: inline-block;
+      background: rgba(201, 160, 99, 0.12);
+      border: 1px solid var(--card-border);
+      color: var(--accent-light);
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+    }
+
+    .modal-btn-primary {
+      width: 100%;
+      max-width: 240px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+      background: linear-gradient(135deg, #e8cfa4 0%, #c9a063 100%);
+      color: #141219;
+      border: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(24, 22, 34, 0.96);
+      color: var(--accent-light);
+      border: 1px solid var(--card-border-hover);
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 1000;
+    }
+
+    .toast.warning {
+      border-color: #f4a261;
+      color: #f4c095;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1280px;
+      width: 100%;
+      margin: 20px auto 40px;
+      padding: 0 40px;
+    }
+
+    .footer-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(226, 194, 144, 0.28), transparent);
+      margin-bottom: 32px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      color: var(--accent-light);
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .footer-col p {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar, .container, .site-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .nav-container {
+        flex-direction: column;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+      }
+      .cart-item {
+        grid-template-columns: 60px 1fr;
+      }
+      .remove-btn {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ნავიგაცია -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="brand-group">
+        <a href="index.html" class="logo-text">APIOS</a>
+        <a
+          href="https://www.tbceducation.ge/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tbc-logo-box"
+        >
+          <img src="images/tbc-logo.png" alt="TBC Logo" />
+        </a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">მთავარი</a></li>
+        <li><a href="Shop.html">მაღაზია</a></li>
+        <li><a href="auth.html">ავტორიზაცია</a></li>
+        <li><a href="ai.html">არჩევა</a></li>
+        <li><a href="cart.html" class="active">კალათა (<span id="cart-count">0</span>)</a></li>
+        <li><a href="profail.html">პროფილი</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>შენი კალათა</h1>
+      <p>გადაამოწმე არჩეული სუნამოები და გააფორმე საბოლოო შეკვეთა</p>
+    </div>
+
+    <div class="checkout-grid">
+      <!-- კალათაში დამატებული პროდუქტები -->
+      <section class="panel">
+        <h2>დამატებული სუნამოები</h2>
+        <div class="cart-list" id="cart-list"></div>
+      </section>
+
+      <!-- საბოლოო ყიდვის ფორმა -->
+      <section class="panel">
+        <h2>საბოლოო ყიდვა</h2>
+        <form id="checkout-form">
+          <div class="form-group">
+            <label for="full-name">სახელი და გვარი</label>
+            <input type="text" id="full-name" placeholder="მაგ: დავით კაპანაძე" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">ტელეფონის ნომერი</label>
+            <input type="tel" id="phone" placeholder="599 12 34 56" required />
+          </div>
+
+          <div class="form-group">
+            <label for="address">საცხოვრებელი მისამართი</label>
+            <input type="text" id="address" placeholder="ქალაქი, ქუჩა, ბინა" required />
+          </div>
+
+          <div class="form-group">
+            <label for="payment-method">გადახდის მეთოდი</label>
+            <select id="payment-method">
+              <option value="card">ბარათით გადახდა (ონლაინ)</option>
+              <option value="cash">კურიერთან გადახდა (ნაღდით)</option>
+            </select>
+          </div>
+
+          <!-- ბარათის ველები (ჩანს მხოლოდ ბარათის არჩევისას) -->
+          <div class="card-details" id="card-details">
+            <div class="form-group">
+              <label for="card-number">ბარათის ნომერი</label>
+              <input
+                type="text"
+                id="card-number"
+                placeholder="0000 0000 0000 0000"
+                maxlength="19"
+                inputmode="numeric"
+              />
+            </div>
+
+            <div class="card-row">
+              <div class="form-group">
+                <label for="card-expiry">ვადა</label>
+                <input
+                  type="text"
+                  id="card-expiry"
+                  placeholder="MM/YY"
+                  maxlength="5"
+                  inputmode="numeric"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="card-cvv">CVV</label>
+                <input
+                  type="text"
+                  id="card-cvv"
+                  placeholder="123"
+                  maxlength="3"
+                  inputmode="numeric"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-row">
+            <span>პროდუქტების რაოდენობა</span>
+            <span id="summary-qty">0 ცალი</span>
+          </div>
+          <div class="summary-row">
+            <span>მიწოდება</span>
+            <span>უფასო</span>
+          </div>
+          <div class="summary-total">
+            <span>ჯამური ფასი</span>
+            <span id="summary-total">$0.00</span>
+          </div>
+
+          <button type="submit" class="checkout-btn" id="checkout-btn">გადახდის დადასტურება</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- დადასტურების ფანჯარა (მოდალი) -->
+  <div class="modal-overlay" id="success-modal">
+    <div class="modal-card">
+      <div class="modal-icon">✓</div>
+      <h2 id="modal-title">გადახდა დადასტურებულია!</h2>
+      <p id="modal-text">
+        მადლობა შეკვეთისთვის! თქვენი შეკვეთა წარმატებით გაფორმდა და მალე მოგივათ მითითებულ მისამართზე.
+      </p>
+      <div class="order-badge" id="modal-order-id">შეკვეთა #00000</div>
+      <div class="modal-actions">
+        <a href="index.html" class="modal-btn-primary">მთავარ გვერდზე</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="site-footer">
+    <div class="footer-line"></div>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>ჩვენი სამუშაო ადგილი</h4>
+        <p>თბილისი, ტექნოპარკის ინოვაციების ცენტრი.</p>
+      </div>
+      <div class="footer-col">
+        <h4>პროექტზე მუშაობდნენ</h4>
+        <p>დავით კაპანაძე და TBC ტექ სკოლა</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const cartListEl = document.getElementById("cart-list");
+    const cartCountEl = document.getElementById("cart-count");
+    const summaryQtyEl = document.getElementById("summary-qty");
+    const summaryTotalEl = document.getElementById("summary-total");
+    const checkoutBtn = document.getElementById("checkout-btn");
+    const checkoutForm = document.getElementById("checkout-form");
+    const fullNameInput = document.getElementById("full-name");
+    const paymentMethodSelect = document.getElementById("payment-method");
+    const cardDetailsEl = document.getElementById("card-details");
+    const cardNumberInput = document.getElementById("card-number");
+    const cardExpiryInput = document.getElementById("card-expiry");
+    const cardCvvInput = document.getElementById("card-cvv");
+    const successModal = document.getElementById("success-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalText = document.getElementById("modal-text");
+    const modalOrderId = document.getElementById("modal-order-id");
+    const toast = document.getElementById("toast");
+
+    let cart = JSON.parse(localStorage.getItem("apios_cart")) || [];
+    let orders = JSON.parse(localStorage.getItem("apios_orders")) || [];
+    const currentUser = JSON.parse(localStorage.getItem("apios_user"));
+
+    if (currentUser && currentUser.name) {
+      fullNameInput.value = currentUser.name;
+    }
+
+    // ბარათის ველების გამოჩენა/დამალვა
+    function toggleCardFields() {
+      const isCard = paymentMethodSelect.value === "card";
+      cardDetailsEl.style.display = isCard ? "block" : "none";
+      cardNumberInput.required = isCard;
+      cardExpiryInput.required = isCard;
+      cardCvvInput.required = isCard;
+      checkoutBtn.textContent = isCard ? "გადახდის დადასტურება" : "ყიდვის დადასტურება";
+    }
+
+    paymentMethodSelect.addEventListener("change", toggleCardFields);
+    toggleCardFields();
+
+    // ავტომატური ფორმატირება ბარათის ნომრისთვის
+    cardNumberInput.addEventListener("input", (e) => {
+      let val = e.target.value.replace(/\D/g, "").slice(0, 16);
+      e.target.value = val.replace(/(.{4})/g, "$1 ").trim();
+    });
+
+    // ავტომატური ფორმატირება ვადისთვის (MM/YY)
+    cardExpiryInput.addEventListener("input", (e) => {
+      let val = e.target.value.replace(/\D/g, "").slice(0, 4);
+      if (val.length >= 3) {
+        val = val.slice(0, 2) + "/" + val.slice(2);
+      }
+      e.target.value = val;
+    });
+
+    // CVV მხოლოდ ციფრები
+    cardCvvInput.addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 3);
+    });
+
+    function showToast(message, isWarning = false) {
+      toast.textContent = message;
+      toast.className = isWarning ? "toast warning" : "toast";
+      toast.style.display = "block";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 2600);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("apios_cart", JSON.stringify(cart));
+      renderCart();
+      showToast("სუნამო წაიშალა კალათიდან");
+    }
+
+    function renderCart() {
+      cartCountEl.textContent = cart.length;
+      summaryQtyEl.textContent = `${cart.length} ცალი`;
+
+      const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
+      summaryTotalEl.textContent = `$${total.toFixed(2)}`;
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        cartListEl.innerHTML = `
+          <div class="empty-cart">
+            <p>შენი კალათა ცარიელია.</p>
+            <a href="Shop.html">მაღაზიაში გადასვლა</a>
+          </div>
+        `;
+        return;
+      }
+
+      cartListEl.innerHTML = cart
+        .map(
+          (item, index) => `
+          <div class="cart-item">
+            <div class="cart-item-img">
+              <img src="${item.image}" alt="${item.name}" />
+            </div>
+            <div class="cart-item-info">
+              <div class="brand">${item.brand}</div>
+              <h3>${item.name}</h3>
+              <div class="item-price">$${Number(item.price).toFixed(2)}</div>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart(${index})">წაშლა</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      if (!currentUser) {
+        showToast("შეკვეთისთვის ჯერ გაიარეთ ავტორიზაცია!", true);
+        setTimeout(() => {
+          window.location.href = "auth.html";
+        }, 1400);
+        return;
+      }
+
+      if (cart.length === 0) return;
+
+      const isCard = paymentMethodSelect.value === "card";
+      const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
+      const newOrder = {
+        id: Math.floor(10000 + Math.random() * 90000),
+        email: currentUser.email,
+        customer: fullNameInput.value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        payment: isCard ? "ბარათით (გადახდილია)" : "ნაღდით (კურიერთან)",
+        items: [...cart],
+        total,
+        date: new Date().toLocaleDateString("ka-GE"),
+        status: "გაფორმებულია"
+      };
+
+      orders.push(newOrder);
+      localStorage.setItem("apios_orders", JSON.stringify(orders));
+
+      cart = [];
+      localStorage.setItem("apios_cart", JSON.stringify(cart));
+
+      checkoutForm.reset();
+      if (currentUser && currentUser.name) fullNameInput.value = currentUser.name;
+      toggleCardFields();
+      renderCart();
+
+      // დადასტურების ფანჯრის ჩვენება
+      modalTitle.textContent = isCard ? "გადახდა წარმატებით დადასტურდა!" : "შეკვეთა გაფორმებულია!";
+      modalText.textContent = `მადლობა, ${newOrder.customer}! თქვენი შეკვეთა ($${newOrder.total.toFixed(2)}) მიღებულია და მალე მოგივათ მისამართზე: ${newOrder.address}.`;
+      modalOrderId.textContent = `შეკვეთა #${newOrder.id}`;
+      successModal.classList.add("show");
+    });
+
+    renderCart();
+  </script>
+
+</body>
+</html>

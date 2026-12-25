@@ -446,9 +446,9 @@
   <section class="controls-section">
     <div class="controls-box">
       <div class="filter-buttons">
-        <button class="filter-btn active" data-filter="all">ყველა</button>
-        <button class="filter-btn" data-filter="men">კაცი</button>
-        <button class="filter-btn" data-filter="women">ქალი</button>
+        <button type="button" class="filter-btn active" data-filter="all">ყველა</button>
+        <button type="button" class="filter-btn" data-filter="men">კაცი</button>
+        <button type="button" class="filter-btn" data-filter="women">ქალი</button>
       </div>
 
       <div class="search-sort-group">
@@ -827,27 +827,45 @@
 
     const grid = document.getElementById("products-grid");
     const cartCountEl = document.getElementById("cart-count");
+    const authLinkEl = document.getElementById("auth-link");
     const toast = document.getElementById("toast");
     const searchInput = document.getElementById("search-input");
     const sortSelect = document.getElementById("sort-select");
     const filterButtons = document.querySelectorAll(".filter-btn");
 
+    function safeParse(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
     let activeFilter = "all";
-    let cart = JSON.parse(localStorage.getItem("apios_cart")) || [];
+    let cart = safeParse("apios_cart", []);
+    if (!Array.isArray(cart)) cart = [];
     cartCountEl.textContent = cart.length;
+
+    const currentUser = safeParse("apios_user", null);
+    if (currentUser && currentUser.email && authLinkEl) {
+      authLinkEl.textContent = "პროფილი";
+      authLinkEl.href = "profile.html";
+    }
 
     function showToast(message, isWarning = false) {
       toast.textContent = message;
       toast.className = isWarning ? "toast warning" : "toast";
       toast.style.display = "block";
-      setTimeout(() => {
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
         toast.style.display = "none";
       }, 2400);
     }
 
     function addToCart(productId) {
-      const user = JSON.parse(localStorage.getItem("apios_user"));
-      if (!user) {
+      const user = safeParse("apios_user", null);
+      if (!user || !user.email) {
         showToast("ყიდვისთვის ჯერ გაიარეთ ავტორიზაცია!", true);
         setTimeout(() => {
           window.location.href = "auth.html";
@@ -868,7 +886,7 @@
       const query = searchInput.value.trim().toLowerCase();
       const sortValue = sortSelect.value;
 
-      let filtered = products.filter((p) => {
+      const filtered = products.filter((p) => {
         const matchesGender = activeFilter === "all" || p.gender === activeFilter;
         const matchesSearch =
           p.name.toLowerCase().includes(query) ||
@@ -892,9 +910,9 @@
         .map(
           (p) => `
           <div class="product-card">
-            <span class="gender-badge ${p.gender === 'women' ? 'women' : ''}">${p.genderLabel}</span>
+            <span class="gender-badge ${p.gender === "women" ? "women" : ""}">${p.genderLabel}</span>
             <div class="img-wrapper">
-              <img src="${p.image}" alt="${p.brand} ${p.name}" />
+              <img src="${p.image}" alt="${p.brand} ${p.name}" loading="lazy" />
             </div>
             <div class="brand">${p.brand}</div>
             <h3>${p.name}</h3>

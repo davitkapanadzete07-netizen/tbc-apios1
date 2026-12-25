@@ -519,10 +519,10 @@
 
       <ul class="nav-links">
         <li><a href="index.html" class="active">მთავარი</a></li>
-        <li><a href="Shop.html">მაღაზია</a></li>
+        <li><a href="shop.html">მაღაზია</a></li>
         <li><a href="auth.html">ავტორიზაცია</a></li>
         <li><a href="cart.html">კალათა (<span id="cart-count">0</span>)</a></li>
-        <li><a href="profail.html">პროფილი</a></li>
+        <li><a href="profaile.html">პროფილი</a></li>
       </ul>
     </div>
   </nav>
@@ -538,7 +538,7 @@
       </p>
       <div class="hero-actions">
         <a href="#collection" class="btn-primary">კოლექციის ნახვა</a>
-        <a href="Shop.html" class="btn-outline">ყველა სუნამო</a>
+        <a href="shop.html" class="btn-outline">ყველა სუნამო</a>
       </div>
     </div>
 
@@ -572,7 +572,7 @@
   <main class="featured-section" id="collection">
     <div class="section-header">
       <h2>ჩვენი რჩეულები</h2>
-      <a href="Shop.html">სრული მაღაზია →</a>
+      <a href="shop.html">სრული მაღაზია →</a>
     </div>
 
     <div class="products-grid" id="products-grid"></div>
@@ -642,20 +642,32 @@
     const cartCountEl = document.getElementById("cart-count");
     const toast = document.getElementById("toast");
 
-    let cart = JSON.parse(localStorage.getItem("apios_cart")) || [];
+    function readJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    let cart = readJson("apios_cart", []);
+    if (!Array.isArray(cart)) cart = [];
     cartCountEl.textContent = cart.length;
 
+    let toastTimer = null;
     function showToast(message, isWarning = false) {
       toast.textContent = message;
       toast.className = isWarning ? "toast warning" : "toast";
       toast.style.display = "block";
-      setTimeout(() => {
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         toast.style.display = "none";
       }, 2400);
     }
 
     function addToCart(productId) {
-      const user = JSON.parse(localStorage.getItem("apios_user"));
+      const user = readJson("apios_user", null);
       if (!user) {
         showToast("ყიდვისთვის ჯერ გაიარეთ ავტორიზაცია!", true);
         setTimeout(() => {
@@ -674,28 +686,36 @@
     }
 
     grid.innerHTML = products
-      .map(
-        (p) => `
-        <div class="product-card">
-          <div class="img-wrapper">
-            <img src="${p.image}" alt="${p.brand} ${p.name}" />
-          </div>
-          <div class="card-info">
-            <div class="card-top">
-              <span class="brand">${p.brand}</span>
-              <span class="gender-badge ${p.gender === 'women' ? 'women' : ''}">${p.genderLabel}</span>
+      .map((p) => {
+        const genderClass = p.gender === "women" ? "gender-badge women" : "gender-badge";
+        return `
+          <div class="product-card">
+            <div class="img-wrapper">
+              <img src="${p.image}" alt="${p.brand} ${p.name}" loading="lazy" />
             </div>
-            <h3>${p.name}</h3>
-            <p class="desc">${p.desc}</p>
-            <div class="card-bottom">
-              <div class="price">$${p.price.toFixed(2)}</div>
-              <button class="buy-btn" onclick="addToCart(${p.id})">ყიდვა</button>
+            <div class="card-info">
+              <div class="card-top">
+                <span class="brand">${p.brand}</span>
+                <span class="${genderClass}">${p.genderLabel}</span>
+              </div>
+              <h3>${p.name}</h3>
+              <p class="desc">${p.desc}</p>
+              <div class="card-bottom">
+                <div class="price">$${p.price.toFixed(2)}</div>
+                <button type="button" class="buy-btn" data-product-id="${p.id}">ყიდვა</button>
+              </div>
             </div>
           </div>
-        </div>
-      `
-      )
+        `;
+      })
       .join("");
+
+    grid.addEventListener("click", (event) => {
+      const btn = event.target.closest(".buy-btn");
+      if (!btn) return;
+      const productId = Number(btn.dataset.productId);
+      if (!Number.isNaN(productId)) addToCart(productId);
+    });
   </script>
 
 </body>
